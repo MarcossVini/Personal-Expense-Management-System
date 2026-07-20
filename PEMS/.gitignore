@@ -1,0 +1,31 @@
+# IDE project files
+.idea
+.vscode
+nbproject
+.buildpath
+.project
+.settings
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Composer
+/vendor
+composer.phar
+
+# Tests (Codeception 5)
+tests/Support/_generated/
+tests/Support/output/*
+
+# PHPUnit
+phpunit.phar
+/phpunit.xml
+
+# Runtime (logs, cache)
+/runtime/*
+!/runtime/.gitignore
+
+# Web assets (generated)
+/web/assets/*
+!/web/assets/.gitignore

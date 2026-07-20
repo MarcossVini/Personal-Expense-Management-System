@@ -1,0 +1,44 @@
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: pems-app
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - .:/var/www/html
+
+    depends_on:
+      - mysql
+
+
+  mysql:
+    image: mysql:8.0
+
+    container_name: pems-mysql
+
+    restart: always
+
+    environment:
+      MYSQL_DATABASE: personal_expense_db
+      MYSQL_USER: pems_user
+      MYSQL_PASSWORD: pems_password
+      MYSQL_ROOT_PASSWORD: root
+
+
+    ports:
+      - "3307:3306"
+
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+
+volumes:
+  mysql_data:
